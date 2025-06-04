@@ -1,0 +1,13 @@
+name = "CalcCore"
+uuid = "74387e4c-5396-431e-8543-27ee5c3c4a43"
+authors = ["Sglez"]
+version = "1.0.0-DEV"
+
+[compat]
+julia = "1.12"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]
