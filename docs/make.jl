@@ -13,12 +13,7 @@ makedocs(;
         assets=String[],
         checkdocs=:exports,
     ),
-    pages=[
-        "Home" => "index.md",
-    ],
+    pages=["Home" => "index.md"],
 )
 
-deploydocs(;
-    repo="github.com/Cglezf/CalcCore.jl",
-    devbranch="main",
-)
+deploydocs(; repo="github.com/Cglezf/CalcCore.jl", devbranch="main")
