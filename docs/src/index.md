@@ -31,15 +31,15 @@ CalcCore.ConstantScalar
 
 ## Sobrecargas aritméticas
 
-Se han sobrecargado operadores aritméticos para que trabajen con cualquier combinación de `NumberScalar`, `ConstantScalar` y tipos nativos `Real`. Todas las operaciones devuelven un `NumberScalar` evaluado, excepto cuando interviene un `SymbolicScalar`, lo que produce un error.
+## Sobrecarga de operadores aritméticos
 
-```@docs
-Base.:+
-Base.:-
-Base.:*
-Base.:/
-Base.:^
-```
+Los operadores aritméticos `+`, `-`, `*`, `/`, `^` han sido sobrecargados para operar con tipos del módulo `CalcCore`. Devuelven siempre un `NumberScalar` como resultado, excepto si se involucra un `SymbolicScalar`, en cuyo caso se lanza un error.
+
+Las combinaciones soportadas son:
+
+- `Scalar ⨯ Scalar`
+- `Scalar ⨯ Real`
+- `Real ⨯ Scalar`
 
 ---
 
@@ -47,9 +47,16 @@ Base.:^
 
 Las funciones `_value` y `_binop` encapsulan la lógica de extracción del valor numérico de cada escalar y la aplicación de operaciones binarias, permitiendo una extensión controlada del comportamiento de los tipos.
 
+---
+
+## Funciones auxiliares (no implementadas completamente)
+
 ```@docs
-CalcCore._value
-CalcCore._binop
+CalcCore.Tolerance.with_tolerance
+CalcCore.Tolerance.get_tolerance
+CalcCore.Tolerance.set_tolerance!
+CalcCore.LoggerConfig.init_logger
+CalcCore.LoggerConfig.with_logger
 ```
 
 ---
@@ -67,6 +74,6 @@ ERROR: SymbolicScalar no tiene valor numérico. Usa SymbolicCore para operacione
 
 ## 🔗 Enlaces
 
-- 📦 Repositorio: [CalcCore](<<https://github.com/Cglezf/CalcCore.jl>)
+- 📦 Repositorio: [CalcCore](https://github.com/Cglezf/CalcCore.jl>)
 
 © 2025 Sglez — CalcCore Licensed under the MIT License.
