@@ -16,10 +16,16 @@ include("../utils/Tolerance.jl")
 using .CoverageConfig
 using .Tolerance
 
+# Tests específicos
+include("scalar_test.jl")
+include("comparison_test.jl")
+include("arithmetic_test.jl")
+
 # Ejecutar todas las pruebas agrupadas
 @testset "CalcCore.jl" begin
-    # test_arithmetic()
-    # test_comparison()
+    test_types()
+    test_comparison()
+    test_arithmetic()
     @info "✅ All tests executed"
 end
 

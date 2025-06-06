@@ -6,23 +6,28 @@ using Logging
 export run_coverage
 
 function run_coverage()
-    src_dir = joinpath(@__DIR__, "../src")
-    test_dir = @__DIR__
+    project_root = normpath(joinpath(@__DIR__, ".."))
+    src_dir = joinpath(project_root, "src")
+    test_dir = joinpath(project_root, "test")
+    utils_dir = joinpath(project_root, "utils")
 
     try
+        # ⚠️ Usar Coverage.process_folder(), no process_files() que ya no está exportado
         cov = with_logger(SimpleLogger(stderr, Logging.Warn)) do
-            process_folder(src_dir)
+            Coverage.process_folder(src_dir)
         end
-        LCOV.writefile(joinpath(test_dir, "lcov.info"), cov)
+
+        # ✅ Guardar lcov.info en test/
+        Coverage.LCOV.writefile(joinpath(test_dir, "lcov.info"), cov)
+        @info "✓ lcov.info guardado correctamente en test/lcov.info"
 
     finally
-        function delete_cov_files(dir)
-            for f in readdir(dir)
-                endswith(f, ".cov") && rm(joinpath(dir, f); force=true)
+        # 🧹 Limpieza completa de archivos *.cov en src/, test/ y utils/
+        for dir in (src_dir, test_dir, utils_dir)
+            for f in readdir(dir; join=true)
+                endswith(f, ".cov") && rm(f; force=true)
             end
         end
-        delete_cov_files(src_dir)
-        delete_cov_files(test_dir)
     end
 end
 

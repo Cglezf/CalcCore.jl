@@ -17,30 +17,63 @@ Depth = 2
 
 ---
 
-## MODULO 1
+## Tipos de escalares
 
-Los siguientes ...:
+Estos tipos representan las unidades matemáticas básicas del sistema simbólico:
 
 ```@docs
-CalcCore.Func1
-CalcCore.Func2
+CalcCore.NumberScalar
+CalcCore.SymbolicScalar
+CalcCore.ConstantScalar
 ```
 
 ---
 
-## MODULO 2
+## Sobrecargas aritméticas
 
-Funciones para ... :
+## Sobrecarga de operadores aritméticos
+
+Los operadores aritméticos `+`, `-`, `*`, `/`, `^` han sido sobrecargados para operar con tipos del módulo `CalcCore`. Devuelven siempre un `NumberScalar` como resultado, excepto si se involucra un `SymbolicScalar`, en cuyo caso se lanza un error.
+
+Las combinaciones soportadas son:
+
+- `Scalar ⨯ Scalar`
+- `Scalar ⨯ Real`
+- `Real ⨯ Scalar`
+
+---
+
+## Funciones internas auxiliares
+
+Las funciones `_value` y `_binop` encapsulan la lógica de extracción del valor numérico de cada escalar y la aplicación de operaciones binarias, permitiendo una extensión controlada del comportamiento de los tipos.
+
+---
+
+## Funciones auxiliares (no implementadas completamente)
 
 ```@docs
-CalcCore.Func3
-CalcCore.Func4
+CalcCore.Tolerance.with_tolerance
+CalcCore.Tolerance.get_tolerance
+CalcCore.Tolerance.set_tolerance!
+CalcCore.LoggerConfig.init_logger
+CalcCore.LoggerConfig.with_logger
+```
+
+---
+
+## Errores intencionales y comportamiento simbólico
+
+Cuando se intenta operar aritméticamente con un `SymbolicScalar`, el sistema lanza un error explícito para evitar evaluaciones numéricas erróneas. Este comportamiento está diseñado para delegar las operaciones simbólicas a módulos posteriores como `SymbolicCore.jl`.
+
+```julia
+julia> NumberScalar(3) + SymbolicScalar(:x)
+ERROR: SymbolicScalar no tiene valor numérico. Usa SymbolicCore para operaciones simbólicas.
 ```
 
 ---
 
 ## 🔗 Enlaces
 
-- 📦 Repositorio: [CalcCore](<<https://github.com/Cglezf/CalcCore.jl>)
+- 📦 Repositorio: [CalcCore](https://github.com/Cglezf/CalcCore.jl>)
 
 © 2025 Sglez — CalcCore Licensed under the MIT License.

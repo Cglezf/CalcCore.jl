@@ -11,14 +11,9 @@ makedocs(;
         canonical="https://Cglezf.github.io/CalcCore.jl",
         edit_link="main",
         assets=String[],
-        checkdocs=:exports,
     ),
-    pages=[
-        "Home" => "index.md",
-    ],
+    checkdocs=:exports,
+    pages=["Home" => "index.md"],
 )
 
-deploydocs(;
-    repo="github.com/Cglezf/CalcCore.jl",
-    devbranch="main",
-)
+deploydocs(; repo="github.com/Cglezf/CalcCore.jl", devbranch="main")

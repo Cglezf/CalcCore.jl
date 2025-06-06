@@ -17,11 +17,13 @@ function main()
     root = @__DIR__     # asume que el script está en scripts/
     test_dir = joinpath(root, "../test")
     src_dir = joinpath(root, "../src")
+    utils_dir = joinpath(root, "../utils")
 
     @info "Limpiando archivos .cov..."
     delete_cov_files(abspath(test_dir))
     delete_cov_files(abspath(src_dir))
-    @info ".cov eliminados de test/ y src/"
+    delete_cov_files(abspath(utils_dir))
+    @info ".cov eliminados de test/  src/ y utils/"
 end
 
 main()
