@@ -6,6 +6,7 @@ authors = ["Sglez"]
 [deps]
 Coverage = "a2441757-f6aa-5fb2-8edb-039e3f45d037"
 Logging = "56ddb016-857b-54e1-b83d-db4d58db5568"
+MathExprCore = "ba0fc28b-b687-4ddd-a3e8-4933a031cef1"
 
 [compat]
 Coverage = "1.6.1"
